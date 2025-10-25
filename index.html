@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor & Arte - Restaurante</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #fff8f5;
+  color: #333;
+}
+header {
+  background-color: #d94b3d;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+}
+nav {
+  background: #f8d6cf;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+nav button {
+  margin: 5px;
+  padding: 10px 15px;
+  background: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+nav button:hover {
+  background: #ffd1c7;
+}
+section {
+  padding: 20px;
+  display: none;
+}
+.active {
+  display: block;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.card h3 { margin: 0; }
+.btn {
+  background: #d94b3d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn:hover { background: #b63f32; }
+footer {
+  text-align: center;
+  background: #d94b3d;
+  color: white;
+  padding: 15px;
+  margin-top: 20px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.cart-summary {
+  background: #f8d6cf;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sabor & Arte 🍽️</h1>
+  <p>Rua Dr. Antônio Dino, Centro, nº 300 – Belém/PA | 📞 (98) 98400-8273</p>
+</header>
+
+<nav>
+  <button onclick="show('comidas')">Comidas</button>
+  <button onclick="show('bebidas')">Bebidas</button>
+  <button onclick="show('pagamento')">Pagamento</button>
+  <button onclick="show('endereco')">Endereço</button>
+  <button onclick="show('contato')">Contato</button>
+</nav>
+
+<section id="comidas" class="active">
+  <h2>🍝 Comidas</h2>
+  <div class="card">
+    <h3>Tacacá Paraense</h3>
+    <p>Sopa típica da Amazônia com jambu, camarão e tucupi. R$ 25,00</p>
+    <button class="btn" onclick="addToCart('Tacacá Paraense', 25)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Maniçoba</h3>
+    <p>Prato tradicional com folhas de maniva refogadas, servido com arroz e carne. R$ 35,00</p>
+    <button class="btn" onclick="addToCart('Maniçoba', 35)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Peixe Assado com Farofa</h3>
+    <p>Filé de peixe fresco assado, acompanhado de farofa de dendê e pirão. R$ 40,00</p>
+    <button class="btn" onclick="addToCart('Peixe Assado com Farofa', 40)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Arroz com Feijão e Carne</h3>
+    <p>Clássico brasileiro com arroz branco, feijão preto e carne de sol. R$ 20,00</p>
+    <button class="btn" onclick="addToCart('Arroz com Feijão e Carne', 20)">Adicionar ao Pedido</button>
+  </div>
+</section>
+
+<section id="bebidas">
+  <h2>🥤 Bebidas</h2>
+  <div class="card">
+    <h3>Suco de Açaí</h3>
+    <p>Refresco natural da Amazônia, cremoso e energético. R$ 10,00</p>
+    <button class="btn" onclick="addToCart('Suco de Açaí', 10)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Cerveja Brahma</h3>
+    <p>Cerveja pilsen gelada, perfeita para acompanhar as refeições. R$ 8,00</p>
+    <button class="btn" onclick="addToCart('Cerveja Brahma', 8)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Refrigerante Coca-Cola</h3>
+    <p>Lata de 350ml, refrescante e clássica. R$ 5,00</p>
+    <button class="btn" onclick="addToCart('Refrigerante Coca-Cola', 5)">Adicionar ao Pedido</button>
+  </div>
+  <div class="card">
+    <h3>Água de Coco</h3>
+    <p>Bebida natural, hidratante e deliciosa. R$ 6,00</p>
+    <button class="btn" onclick="addToCart('Água de Coco', 6)">Adicionar ao Pedido</button>
+  </div>
+</section>
+
+<section id="pagamento">
+  <h2>💳 Pagamento</h2>
+  <div id="cart-summary" class="cart-summary">
+    <h3>Resumo do Pedido</h3>
+    <p id="cart-items">Nenhum item adicionado.</p>
+    <p id="cart-total">Total: R$ 0,00</p>
+  </div>
+  <form id="payment-form">
+    <label for="nome">Nome Completo:</label>
+    <input type="text" id="nome" name="nome" required>
+    
+    <label for="cartao">Número do Cartão:</label>
+    <input type="text" id="cartao" name="cartao" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+    
+    <label for="validade">Validade (MM/AA):</label>
+    <input type="text" id="validade" name="validade" placeholder="MM/AA" required>
+    
+    <label for="cvv">CVV:</label>
+    <input type="text" id="cvv" name="cvv" placeholder="XXX" required>
+    
+    <label for="metodo">Método de Pagamento:</label>
+    <select id="metodo" name="metodo">
+      <option value="credito">Cartão de Crédito</option>
+      <option value="debito">Cartão de Débito</option>
+      <option value="dinheiro">Dinheiro</option>
+    </select>
+    
+    <button type="submit" class="btn">Finalizar Pagamento</button>
+  </form>
+</section>
+
+<section id="endereco">
+  <h2>📍 Endereço</h2>
+  <p><strong>Restaurante Sabor & Arte</strong></p>
+  <p>Rua Dr. Antônio Dino, nº 300</p>
+  <p>Bairro Centro, Belém/PA</p>
+  <p>CEP: 66000-000</p>
+  <p>📞 Telefone: (98) 98400-8273</p>
+  <p>🕒 Horário de Funcionamento: Terça a Domingo, 11h às 23h</p>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.0000000000005!2d-48.504444!3d-1.455833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48b5b5b5b5b5b%3A0x5b5b5b5b5b5b5b5b!2sBel%C3%A9m%2C%20PA!5e0!3m2!1sen!2sbr!4v1630000000000!5m2!1sen!2sbr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<section id="contato">
+  <h2>📞 Contato</h2>
+  <form id="contact-form">
+    <label for="nome-contato">Nome:</label>
+    <input type="text" id="nome-contato" name="nome" required>
+    
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" required>
+    
+    <label for="mensagem">Mensagem:</label>
+    <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+    
+    <button type="submit" class="btn">Enviar Mensagem</button>
+  </form>
+  <p>Ou entre em contato diretamente: (98) 98400-8273 | email@saborarte.com</p>
+</section>
+
+<footer>
+  <p>&copy; 2023 Sabor & Arte. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function show(sectionId) {
+  const sections = document.querySelectorAll('section');
+  sections.forEach(section => section.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+}
+
+function addToCart(item, price) {
+  cart.push({ name: item, price: price });
+  total += price;
+  updateCartSummary();
+  alert(`${item} adicionado ao pedido!`);
+}
+
+function updateCartSummary() {
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  if (cart.length === 0) {
+    cartItems.textContent = 'Nenhum item adicionado.';
+    cartTotal.textContent = 'Total: R$ 0,00';
+  } else {
+    cartItems.textContent = cart.map(item => `${item.name} - R$ ${item.price.toFixed(2)}`).join(', ');
+    cartTotal.textContent = `Total: R$ ${total.toFixed(2)}`;
+  }
+}
+
+document.getElementById('payment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (cart.length === 0) {
+    alert('Adicione itens ao pedido antes de finalizar!');
+    return;
+  }
+  const nome = document.getElementById('nome').value;
+  const cartao = document.getElementById('cartao').value;
+  const metodo = document.getElementById('metodo').value;
+  const itemsText = cart.map(item => `${item.name} (R$ ${item.price.toFixed(2)})`).join(', ');
+  const message = `Novo pedido de ${nome}:\nItens: ${itemsText}\nTotal: R$ ${total.toFixed(2)}\nCartão: ${cartao}\nMétodo: ${metodo}`;
+  const whatsappUrl = `https://wa.me/5598984008273?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, '_blank');
+  // Limpar carrinho após envio
+  cart = [];
+  total = 0;
+  updateCartSummary();
+  alert('Pedido enviado via WhatsApp!');
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nome = document.getElementById('nome-contato').value;
+  const email = document.getElementById('email').value;
+  const mensagem = document.getElementById('mensagem').value;
+  const message = `Mensagem de contato de ${nome} (${email}):\n${mensagem}`;
+  const whatsappUrl = `https://wa.me/5598984008273?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, '_blank');
+  alert('Mensagem enviada via WhatsApp!');
+});
+</script>
+
+</body>
+</html>
